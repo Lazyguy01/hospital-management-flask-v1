@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Update Availability{% endblock %}
+{% block content %}
+<h2>Update Availability for Next 7 Days</h2>
+<div class="card">
+    <div class="card-body">
+        <p>Current Availability: {{ doctor.availability }}</p>
+        <form method="POST" novalidate>
+            <!-- Simplified: One field for JSON-like input; in production, use multi-date fields -->
+            <div class="mb-3">
+                <label class="form-label">Availability JSON (e.g., [{"date":"2025-12-01","times":["09:00","10:00"]}, ...])</label>
+                <textarea class="form-control" rows="5" name="availability" required>{{ doctor.availability }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Update</button>
+        </form>
+    </div>
+</div>
+<a href="{{ url_for('doctor.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

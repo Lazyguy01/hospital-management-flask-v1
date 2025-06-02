@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Total Doctors</h5>
+                <h3>{{ totals.doctors }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Total Patients</h5>
+                <h3>{{ totals.patients }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Total Appointments</h5>
+                <h3>{{ totals.appointments }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-header"><h5>Appointment Status Summary</h5></div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead><tr><th>Status</th><th>Count</th></tr></thead>
+            <tbody>
+                {% for status, count in status_data.items() %}
+                <tr><td>{{ status.title() }}</td><td>{{ count }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('admin.manage_doctors') }}" class="btn btn-primary me-2">Manage Doctors</a>
+<a href="{{ url_for('admin.all_appointments') }}" class="btn btn-secondary">View Appointments</a>  <!-- FIXED: Changed 'admin.appointments' to 'admin.all_appointments' -->
+<a href="{{ url_for('admin.search') }}" class="btn btn-info">Search</a>
+{% endblock %}

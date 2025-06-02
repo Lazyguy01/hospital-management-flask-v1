@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h2>Search Patients or Doctors</h2>
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="input-group">
+                {{ form.query(class="form-control", required=True, placeholder="Enter name, specialization, or contact") }}
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% if results.patients or results.doctors %}
+<div class="row">
+    {% if results.patients %}
+    <div class="col-md-6">
+        <h5>Patients Found</h5>
+        <ul class="list-group">
+            {% for pat in results.patients %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ pat.user.username }} ({{ pat.contact }}) 
+                <a href="{{ url_for('admin.blacklist', id=pat.id, type_='patient') }}" class="btn btn-sm btn-danger">Blacklist</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    {% if results.doctors %}
+    <div class="col-md-6">
+        <h5>Doctors Found</h5>
+        <ul class="list-group">
+            {% for doc in results.doctors %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ doc.user.username }} ({{ doc.specialization }}) 
+                <a href="{{ url_for('admin.blacklist', id=doc.id, type_='doctor') }}" class="btn btn-sm btn-danger">Remove</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+<a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

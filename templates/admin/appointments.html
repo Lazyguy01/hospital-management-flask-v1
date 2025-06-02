@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}All Appointments{% endblock %}
+{% block content %}
+<h2>All Appointments</h2>
+<div class="card">
+    <div class="card-header"><h5>Upcoming & Past Appointments</h5></div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for app in appointments %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.patient.user.username }}</td>
+                    <td>{{ app.doctor.user.username }}</td>
+                    <td>{{ app.date }}</td>
+                    <td>{{ app.time }}</td>
+                    <td><span class="badge bg-{{ 'primary' if app.status == 'booked' else 'success' if app.status == 'completed' else 'danger' }}">{{ app.status.title() }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}
