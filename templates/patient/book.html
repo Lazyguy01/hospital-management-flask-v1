@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary text-center fw-bold">Book Appointment</h2>
+
+    <div class="card shadow">
+        <div class="card-body p-5">
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Select Doctor</label>
+                    {{ form.doctor_id(class="form-select form-select-lg") }}
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Date</label>
+                        {{ form.date(class="form-control form-control-lg") }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Time</label>
+                        {{ form.time(class="form-control form-control-lg", placeholder="10:30 AM") }}
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    {{ form.submit(class="btn btn-success btn-lg px-5") }}
+                    <a href="{{ url_for('patient.dashboard') }}" class="btn btn-secondary btn-lg px-5 ms-3">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

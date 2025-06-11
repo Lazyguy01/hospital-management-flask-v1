@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h2 class="text-primary mb-4">Welcome Dr. {{ current_user.username }}</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <span class="badge bg-success fs-5">Online</span>
+        </div>
+    </div>
+
+    <!-- Update Availability Card -->
+    <div class="card shadow mb-4 border-primary">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Update Your Availability</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('doctor.save_doctor_availability') }}">
+                <div class="input-group">
+                    <textarea name="availability" class="form-control" rows="2" required 
+                              placeholder="e.g. Mon-Fri 9AM-5PM, Sat 10AM-2PM">{{ doctor.availability }}</textarea>
+                    <button type="submit" class="btn btn-outline-primary">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upcoming Appointments -->
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Today's & Upcoming Appointments</h5>
+        </div>
+        <div class="card-body p-0">
+            {% if upcoming %}
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Patient</th>
+                            <th>Contact</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for apt in upcoming %}
+                        <tr>
+                            <td><strong>{{ apt.date.strftime('%d %b %Y') }}</strong></td>
+                            <td><span class="badge bg-primary fs-6">{{ apt.time }}</span></td>
+                            <td>{{ apt.patient.user.username }}</td>
+                            <td>{{ apt.patient.contact or 'N/A' }}</td>
+                            <td>
+                                <a href="{{ url_for('doctor.complete_appointment', id=apt.id) }}" 
+                                   class="btn btn-success btn-sm">Mark as Completed</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5 text-muted">
+                <h5>No appointments scheduled yet</h5>
+                <p>Patients will appear here when they book with you.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger">Logout</a>
+    </div>
+</div>
+{% endblock %}

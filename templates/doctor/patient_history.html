@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Patient History{% endblock %}
+{% block content %}
+<h2>History for {{ patient.user.username }}</h2>
+<div class="card">
+    <div class="card-header"><h5>Past Treatments</h5></div>
+    <div class="card-body">
+        {% if history %}
+        <table class="table table-striped">
+            <thead><tr><th>Appointment ID</th><th>Date</th><th>Diagnosis</th><th>Prescription</th><th>Notes</th></tr></thead>
+            <tbody>
+                {% for treat in history %}
+                <tr>
+                    <td>{{ treat.appointment.id }}</td>
+                    <td>{{ treat.appointment.date }}</td>
+                    <td>{{ treat.diagnosis[:50] }}...</td>
+                    <td>{{ treat.prescription[:50] }}...</td>
+                    <td>{{ treat.notes[:50] }}...</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No history available.</p>
+        {% endif %}
+    </div>
+</div>
+<a href="{{ url_for('doctor.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

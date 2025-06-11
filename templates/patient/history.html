@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Appointment History{% endblock %}
+{% block content %}
+<h2>Your Appointment History</h2>
+<div class="card">
+    <div class="card-header"><h5>Past Appointments & Treatments</h5></div>
+    <div class="card-body">
+        {% if appointments %}
+        <table class="table table-striped">
+            <thead><tr><th>ID</th><th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th>Treatment</th></tr></thead>
+            <tbody>
+                {% for app in appointments %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.date }}</td>
+                    <td>{{ app.time }}</td>
+                    <td>{{ app.doctor.user.username }}</td>
+                    <td>{{ app.status.title() }}</td>
+                    <td>
+                        {% if app.treatment %}
+                        <details>
+                            <summary>View Details</summary>
+                            <p><strong>Diagnosis:</strong> {{ app.treatment.diagnosis }}</p>
+                            <p><strong>Prescription:</strong> {{ app.treatment.prescription }}</p>
+                            <p><strong>Notes:</strong> {{ app.treatment.notes }}</p>
+                        </details>
+                        {% else %}
+                        No treatment yet
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No appointments yet.</p>
+        {% endif %}
+    </div>
+</div>
+<a href="{{ url_for('patient.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

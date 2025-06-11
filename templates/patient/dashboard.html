@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ current_user.username }}</h2>
+<h4>Upcoming Appointments</h4>
+<table class="table table-striped">
+    <thead><tr><th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for app in upcoming %}
+        <tr><td>{{ app.date }}</td><td>{{ app.time }}</td><td>{{ app.doctor.user.username }}</td><td>{{ app.status.title() }}</td>
+        <td>{% if app.status == 'booked' %}<a href="{{ url_for('patient.cancel_appointment', id=app.id) }}" class="btn btn-sm btn-danger">Cancel</a>{% endif %}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h4>Available Specializations & Doctors (Next 7 Days)</h4>
+{% for dept in departments %}
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5>{{ dept.name }} - {{ dept.description }}</h5>
+    </div>
+    <div class="card-body">
+        {% if doctors_by_dept[dept.id] %}
+            <div class="row">
+                {% for doctor in doctors_by_dept[dept.id] %}
+                <div class="col-md-4 mb-3">
+                    <div class="border p-3 rounded">
+                        <strong>Dr. {{ doctor.username }}</strong><br>
+                        <small class="text-muted">{{ doctor.specialization }}</small><br>
+                        <small><strong>Availability:</strong> {{ doctor.availability }}</small><br>
+                        <a href="{{ url_for('patient.book_appointment', doctor=doctor.id) }}" 
+                           class="btn btn-sm btn-success mt-2">Book Appointment</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No doctors available in this department.</p>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+<a href="{{ url_for('patient.history') }}" class="btn btn-secondary">View History</a>
+<a href="{{ url_for('patient.edit_profile') }}" class="btn btn-info">Edit Profile</a>
+{% endblock %}
